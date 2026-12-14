@@ -70,6 +70,15 @@ nav .links a.cta{white-space:nowrap;min-height:40px;padding:0 18px;font-size:14p
 .reel{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,260px);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px;scrollbar-width:thin}
 .phone{scroll-snap-align:start;position:relative;aspect-ratio:9/16;border-radius:32px;border:6px solid var(--deep);overflow:hidden;background:linear-gradient(170deg,#f1d3c8,#c98a7c 60%,#6a1a2b);display:flex;flex-direction:column;justify-content:flex-end;text-decoration:none;color:var(--cream)}
 .phone video,.phone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.phone.wide{grid-column:span 2;aspect-ratio:auto;background:var(--deep)}
+.phone.wide video,.phone.wide img{object-fit:contain}
+.phone.playing{background:#000}
+.phone .start{all:unset;cursor:pointer;position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end}
+.phone .start:focus-visible{outline:3px solid var(--gold);outline-offset:-6px;border-radius:26px}
+.phone .start:hover .play{transform:scale(1.08)}
+.phone .play{transition:transform .2s}
+.phone.playing video{object-fit:contain}
+@media(max-width:560px){.reel{grid-auto-columns:80vw}.phone,.phone.wide{grid-column:span 1;aspect-ratio:4/5}.phone.wide video,.phone.wide img{object-fit:cover}.phone.playing video{object-fit:contain}}
 .phone .play{pointer-events:none;position:absolute;top:50%;left:50%;translate:-50% -50%;width:64px;height:64px;border-radius:50%;background:rgba(255,247,243,.9);display:grid;place-items:center}
 .phone .play svg{width:22px;fill:var(--plum);margin-left:4px}
 .phone .cap{position:relative;padding:18px 16px;background:linear-gradient(transparent,rgba(46,7,16,.85))}
@@ -86,7 +95,7 @@ nav .links a.cta{white-space:nowrap;min-height:40px;padding:0 18px;font-size:14p
 .grid figure img{width:100%;height:100%;object-fit:cover}
 .grid figure.tall{grid-row:span 2}
 .grid figure.wide{grid-column:span 2}
-.grid figcaption{position:absolute;inset:auto 0 0 0;padding:12px 14px;font-size:13px;color:var(--soft)}
+.grid figcaption{position:absolute;inset:auto 0 0 0;padding:28px 14px 12px;font-size:13px;color:var(--soft);background:linear-gradient(transparent,rgba(46,7,16,.8))}
 .grid .empty{display:grid;place-items:center;text-align:center;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;color:var(--rose)}
 @media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid figure.wide{grid-column:span 2}}
 

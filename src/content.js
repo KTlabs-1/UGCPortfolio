@@ -28,30 +28,29 @@ export const niches = [
   { title: 'UGC reviews', text: 'Honest testimonials, unboxings and demos.', icon: 'clapper' },
 ]
 
-// PLACEHOLDERS — swap in real videos.
-//   url:   TikTok / Instagram / Drive link (card opens it in a new tab)
-//   src:   an mp4 in /public/videos, e.g. "/videos/skincare.mp4" (plays on the page)
-//   cover: a thumbnail image, e.g. "/images/skincare-cover.jpg"
+// VIDEOS — files live in /public/videos, thumbnails in /public/videos/posters.
+//   src:    an mp4 in /public/videos, e.g. "/videos/skincare-routine.mp4" (plays on the page)
+//   url:    optional TikTok / Instagram link instead of src (card opens it in a new tab)
+//   cover:  thumbnail image shown before the video plays
+//   wide:   true for landscape (16:9) clips, false/absent for vertical (9:16)
+//   brand:  leave '' unless it was a real brand collab
 export const videos = [
-  { title: 'Skincare routine', tag: 'Skincare', brand: 'Brand name', url: '', src: '', cover: '' },
-  { title: 'Makeup GRWM', tag: 'Beauty', brand: 'Brand name', url: '', src: '', cover: '' },
-  { title: 'Wash day', tag: 'Haircare', brand: 'Brand name', url: '', src: '', cover: '' },
-  { title: 'Product unboxing', tag: 'UGC review', brand: 'Brand name', url: '', src: '', cover: '' },
-  { title: 'Sunday reset', tag: 'Self-care', brand: 'Brand name', url: '', src: '', cover: '' },
-  { title: 'Day in my life', tag: 'Lifestyle', brand: 'Brand name', url: '', src: '', cover: '' },
+  { title: 'Skincare routine', tag: 'Skincare', brand: '', src: '/videos/skincare-routine.mp4', cover: '/videos/posters/skincare-routine.jpg', wide: true },
+  { title: 'Makeup routine', tag: 'Beauty', brand: '', src: '/videos/makeup-routine.mp4', cover: '/videos/posters/makeup-routine.jpg', wide: true },
+  { title: 'Unboxing', tag: 'UGC review', brand: '', src: '/videos/unboxing.mp4', cover: '/videos/posters/unboxing.jpg' },
+  { title: 'Beauty haul', tag: 'UGC review', brand: '', src: '/videos/beauty-haul.mp4', cover: '/videos/posters/beauty-haul.jpg', wide: true },
+  { title: 'Haircare product demo', tag: 'Haircare', brand: '', src: '/videos/haircare-demo.mp4', cover: '/videos/posters/haircare-demo.jpg', wide: true },
+  { title: 'Skincare favourites', tag: 'Skincare', brand: '', src: '/videos/skincare-favourites.mp4', cover: '/videos/posters/skincare-favourites.jpg', wide: true },
+  { title: 'Small habits that can change your life', tag: 'Lifestyle', brand: '', src: '/videos/small-habits.mp4', cover: '/videos/posters/small-habits.jpg', wide: true },
 ]
 
-// PLACEHOLDERS — empty src shows a "Photo coming soon" tile.
-// size: '' | 'tall' | 'wide'
+// PHOTOS — files live in /public/images. size: '' | 'tall' | 'wide'
+// An empty src shows a "Photo coming soon" tile.
 export const photos = [
+  { src: '/images/gallery/mirror-selfie.jpg', caption: 'Mirror selfie', size: 'tall' },
   { src: '/images/p1.jpg', caption: 'Beauty portrait', size: 'tall' },
-  { src: '', caption: 'Product flat lay', size: '' },
-  { src: '', caption: 'In-hand shot', size: '' },
-  { src: '/images/p2.jpg', caption: 'Lifestyle', size: 'tall' },
-  { src: '', caption: 'Skincare close-up', size: 'wide' },
-  { src: '', caption: 'Haircare', size: '' },
-  { src: '', caption: 'Self-care moment', size: 'wide' },
-  { src: '', caption: 'Unboxing', size: '' },
+  { src: '/images/gallery/pink-glow.jpg', caption: 'Self-care glow', size: 'tall' },
+  { src: '/images/gallery/on-the-go.jpg', caption: 'On the go', size: 'tall' },
 ]
 
 // PLACEHOLDER rates — set real prices when ready.

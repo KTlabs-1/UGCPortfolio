@@ -16,8 +16,8 @@ npm run build    # makes the final site in /dist
 
 Everything you'd want to change lives in **`src/content.js`**:
 
-- **Videos**: add a TikTok/Instagram link as `url`, or put an `.mp4` in `public/videos/` and set `src: "/videos/your-file.mp4"`. Add a `cover` image for a thumbnail.
-- **Photos**: put images in `public/images/` and set `src: "/images/your-photo.jpg"`.
+- **Videos**: put a web-friendly `.mp4` (H.264) in `public/videos/` and a thumbnail in `public/videos/posters/`, then add an entry with `src`, `cover` and `wide: true` for landscape clips. iPhone `.MOV` files often won't play in Chrome, so convert them to `.mp4` first (HandBrake's "Fast 720p30" preset works well). A TikTok/Instagram link can go in `url` instead.
+- **Photos**: put images in `public/images/gallery/` and set `src: "/images/gallery/your-photo.jpg"`.
 - **Rates, brands, testimonials**: replace the placeholders with real ones.
 - When everything is real, set `showPlaceholderNotes = false` to hide the "placeholder" notes.
 

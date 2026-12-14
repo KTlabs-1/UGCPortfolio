@@ -1,2 +1,7 @@
 node_modules
 dist
+
+# raw phone originals (web versions live in public/videos and public/images/gallery)
+public/images/IMG_*
+*.MOV
+*.mov

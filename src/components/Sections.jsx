@@ -98,23 +98,46 @@ export function Niches() {
 }
 
 function VideoCard({ v }) {
-  const inner = (
+  const ref = useRef(null)
+  const [playing, setPlaying] = useState(false)
+  const start = () => {
+    const el = ref.current
+    if (!el) return
+    document.querySelectorAll('.reel video').forEach((o) => { if (o !== el) o.pause() })
+    setPlaying(true)
+    el.play().catch(() => {})
+  }
+  const cls = `phone${v.wide ? ' wide' : ''}${playing ? ' playing' : ''}`
+  const overlay = (
     <>
-      {v.src ? (
-        <video src={v.src} poster={v.cover || undefined} controls playsInline preload="metadata" />
-      ) : v.cover ? (
-        <img src={v.cover} alt="" />
-      ) : null}
       <span className="pill">{v.tag}</span>
-      {!v.src && (
-        <span className="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z" /></svg></span>
-      )}
-      <span className="cap"><b>{v.title}</b><span>{v.brand}</span></span>
+      <span className="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z" /></svg></span>
+      <span className="cap"><b>{v.title}</b>{v.brand && <span>{v.brand}</span>}</span>
     </>
   )
-  return v.url && !v.src
-    ? <a className="phone" href={v.url} target="_blank" rel="noopener noreferrer">{inner}</a>
-    : <div className="phone">{inner}</div>
+  if (v.src) {
+    return (
+      <div className={cls}>
+        <video
+          ref={ref}
+          src={v.src}
+          poster={v.cover || undefined}
+          controls={playing}
+          playsInline
+          preload="none"
+          onPause={(e) => { if (e.currentTarget.ended) setPlaying(false) }}
+          onEnded={() => setPlaying(false)}
+        />
+        {!playing && (
+          <button className="start" onClick={start} aria-label={`Play ${v.title}`}>{overlay}</button>
+        )}
+      </div>
+    )
+  }
+  const inner = <>{v.cover ? <img src={v.cover} alt="" /> : null}{overlay}</>
+  return v.url
+    ? <a className={cls} href={v.url} target="_blank" rel="noopener noreferrer">{inner}</a>
+    : <div className={cls}>{inner}</div>
 }
 
 export function Videos() {
@@ -142,7 +165,6 @@ export function Videos() {
         <div className="reel" ref={reel} tabIndex={0} onKeyDown={onKey} aria-label="Video showcase">
           {videos.map((v, i) => <VideoCard key={i} v={v} />)}
         </div>
-        <Note>Video slots are placeholders until the final clips are added.</Note>
       </div>
     </section>
   )
