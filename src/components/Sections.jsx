@@ -178,7 +178,7 @@ export function Photos() {
           <h2>Photo<i>graphy</i></h2>
           <p className="muted lede">Product flat lays, lifestyle shots and in-hand content for listings, ads and socials.</p>
         </div>
-        <div className="grid">
+        <div className="grid stagger">
           {photos.map((p, i) => (
             <figure key={i} className={`${p.size}${p.src ? '' : ' empty'}`}>
               {p.src ? (
