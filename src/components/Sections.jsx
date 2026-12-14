@@ -248,7 +248,7 @@ export function Brands() {
         </div>
         <div className="brands">
           {brands.map((b, i) => (
-            <div key={i}>{b.logo ? <img src={b.logo} alt={b.name} style={{ maxHeight: 48 }} /> : <span>{b.name}</span>}</div>
+            <div key={i}>{b.logo ? <img className="brand-logo" src={b.logo} alt={b.name} loading="lazy" /> : <span>{b.name}</span>}</div>
           ))}
         </div>
         <div className="quotes">

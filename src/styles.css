@@ -131,8 +131,14 @@ nav a.cta{white-space:nowrap;min-height:40px;padding:0 18px;font-size:14px;color
 .brands{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-bottom:40px}
 .brands div{flex:0 1 calc((100% - 42px) / 4);min-width:150px;height:96px;padding:0 16px;border-radius:18px;border:1px solid rgba(233,178,161,.3);background:rgba(243,205,185,.05);display:grid;place-items:center;text-align:center;transition:border-color .25s,background .25s}
 .brands div:hover{border-color:var(--gold);background:rgba(243,205,185,.1)}
+.brands .brand-logo{max-height:40px;max-width:min(150px,80%);width:auto;height:auto;object-fit:contain;opacity:.9;transition:opacity .25s}
+.brands div:hover .brand-logo{opacity:1}
+.brands .brand-logo[src*="la-roche"]{max-height:52px;max-width:min(170px,85%)}
+.brands .brand-logo[src*="vaseline"]{max-height:52px}
+.brands .brand-logo[src*="medicube"]{max-height:30px}
+.brands .brand-logo[src*="anua"]{max-height:34px}
 .brands span{font-family:"Cormorant Garamond",serif;font-size:clamp(22px,2.2vw,28px);font-weight:600;letter-spacing:.02em;color:var(--gold);line-height:1.1}
-@media(max-width:560px){.brands div{flex-basis:calc((100% - 14px) / 2);min-width:0;height:80px}.brands span{font-size:20px}}
+@media(max-width:560px){.brands div{flex-basis:calc((100% - 14px) / 2);min-width:0;height:80px}.brands span{font-size:20px}.brands .brand-logo{max-height:32px}}
 .quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
 .quote{border-radius:24px;padding:28px;background:rgba(243,205,185,.07);border:1px solid rgba(233,178,161,.25)}
 .quote q{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:24px;line-height:1.25;color:var(--gold);quotes:none}
