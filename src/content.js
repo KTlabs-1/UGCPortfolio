@@ -61,13 +61,17 @@ export const services = [
   { title: 'Posting & extras', text: 'Posting on my TikTok or Instagram, usage rights, whitelisting and rush delivery.', rate: 'Rate on request' },
 ]
 
-// PLACEHOLDERS — add real brand names/logos (logo: "/images/brand.png").
+// Brands Jinad has worked with or featured. To use a logo instead of the name,
+// put the file in /public/images/brands and set logo: "/images/brands/name.png".
 export const brands = [
-  { name: 'Brand logo', logo: '' },
-  { name: 'Brand logo', logo: '' },
-  { name: 'Brand logo', logo: '' },
-  { name: 'Brand logo', logo: '' },
-  { name: 'Brand logo', logo: '' },
+  { name: "Nala's Baby", logo: '' },
+  { name: 'La Roche-Posay', logo: '' },
+  { name: 'Dr. Althea', logo: '' },
+  { name: 'Dr. Melaxin', logo: '' },
+  { name: 'CeraVe', logo: '' },
+  { name: 'Medicube', logo: '' },
+  { name: 'Anua', logo: '' },
+  { name: 'Vaseline', logo: '' },
 ]
 
 // PLACEHOLDERS — only add real quotes from real clients.

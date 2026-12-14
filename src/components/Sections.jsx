@@ -16,8 +16,8 @@ export function Nav() {
           <a href="#work">Work</a>
           <a href="#photos">Photos</a>
           <a href="#services">Services</a>
-          <a className="btn cta" href="#contact">Work with me</a>
         </div>
+        <a className="btn cta" href="#contact">Work with me</a>
       </div>
     </nav>
   )
@@ -242,10 +242,13 @@ export function Brands() {
   return (
     <section className="band" id="brands">
       <div className="wrap">
-        <div className="head"><h2>Brands &amp; <i>kind words</i></h2></div>
+        <div className="head">
+          <h2>Brands &amp; <i>kind words</i></h2>
+          <p className="muted lede">Brands I've worked with and featured in my content.</p>
+        </div>
         <div className="brands">
           {brands.map((b, i) => (
-            <div key={i}>{b.logo ? <img src={b.logo} alt={b.name} style={{ maxHeight: 48 }} /> : b.name}</div>
+            <div key={i}>{b.logo ? <img src={b.logo} alt={b.name} style={{ maxHeight: 48 }} /> : <span>{b.name}</span>}</div>
           ))}
         </div>
         <div className="quotes">
@@ -253,7 +256,7 @@ export function Brands() {
             <div className="quote" key={i}><q>{t.quote}</q><span>{t.from}</span></div>
           ))}
         </div>
-        <Note>Logos and quotes are placeholders until real ones are added.</Note>
+        <Note>Quotes are placeholders until real ones from brands are added.</Note>
       </div>
     </section>
   )
